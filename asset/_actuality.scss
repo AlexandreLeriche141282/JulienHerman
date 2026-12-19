@@ -170,6 +170,36 @@ width: 60%;
                 text-decoration: none;
             }
 
+            .actuality-product-visual {
+                position: relative;
+                width: 100%;
+                line-height: 0;
+            }
+
+            .actuality-stock-banner {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 50%;
+                transform: translateY(-50%);
+                margin: 0;
+                padding: 10px 6px;
+                background: rgba(125, 32, 32, 0.94);
+                color: #fff;
+                text-align: center;
+                font-size: clamp(0.72rem, 1.8vw, 0.92rem);
+                font-weight: 600;
+                letter-spacing: 0.02em;
+                line-height: 1.3;
+                pointer-events: none;
+                z-index: 2;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+
+                span {
+                    display: block;
+                }
+            }
+
             .actuality-media-caption {
                 width: 100%;
                 margin: 10px 0 0;
