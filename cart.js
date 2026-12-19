@@ -30,6 +30,9 @@ const PICKUP_SLOT_MINUTES = 30;
 /** À partir de 17 h, retrait le lendemain impossible (commande pâtisserie). */
 const NEXT_DAY_ORDER_CUTOFF_HOUR = 17;
 
+/** Pas de retrait ces jours (ISO AAAA-MM-JJ ou récurrent MM-JJ, ex. 12-25). */
+const BLOCKED_PICKUP_DATES = ["12-25"];
+
 const ENTREMET_PRICES = {
   4: 23.2,
   6: 34.8,
@@ -38,7 +41,6 @@ const ENTREMET_PRICES = {
 
 const DESSERT_IMAGES = {
   individuel: {
-    "octobre rose": "./asset/img/dessert ind/octobre_rose.webp",
     "le caramel / chocolat": "./asset/img/dessert ind/caramel-chocolat-ind.webp",
     "le sarrazin/ pollen sarthois/ agrumes":
       "./asset/img/dessert ind/sarrazin-pollen-Sarthois agrumes.webp",
@@ -56,7 +58,6 @@ const DESSERT_IMAGES = {
 };
 
 const INDIVIDUAL_PRICES = {
-  "octobre rose": 5.9,
   "le caramel / chocolat": 5.9,
   "le sarrazin/ pollen sarthois/ agrumes": 5.9,
   mojito: 5.9,
@@ -252,9 +253,18 @@ function getMinimumPickupDateIso() {
   return toIsoDateLocal(min);
 }
 
+function isBlockedPickupDateIso(iso) {
+  if (!iso) return false;
+  const monthDay = iso.length >= 10 ? iso.slice(5, 10) : "";
+  return BLOCKED_PICKUP_DATES.some(
+    (entry) => iso === entry || (entry.length === 5 && monthDay === entry)
+  );
+}
+
 function isValidPickupDateIso(iso) {
   if (!iso) return false;
   if (isTodayIso(iso)) return false;
+  if (isBlockedPickupDateIso(iso)) return false;
   const day = getWeekdayFromIsoDate(iso);
   if (!isPickupOpenDay(day)) return false;
   if (iso < getMinimumPickupDateIso()) return false;
@@ -267,6 +277,9 @@ const MSG_NO_SAME_DAY =
 
 const MSG_AFTER_17H =
   "Après 17 h, les commandes pour un retrait le lendemain ne sont plus acceptées. Merci de choisir une date ultérieure.";
+
+const MSG_BLOCKED_DEC_25 =
+  "Le 25 décembre n'est pas disponible pour le retrait de commande. Merci de choisir une autre date.";
 
 function showCartFormFeedback(message) {
   const el = document.getElementById("cart-form-feedback");
@@ -340,6 +353,15 @@ function updateCartPickupTimeField() {
     const opt = document.createElement("option");
     opt.value = "";
     opt.textContent = "Choisissez d'abord une date";
+    timeSelect.appendChild(opt);
+    return;
+  }
+
+  if (isBlockedPickupDateIso(isoDate)) {
+    timeSelect.disabled = true;
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "25 décembre : pas de retrait — choisissez une autre date";
     timeSelect.appendChild(opt);
     return;
   }
@@ -569,6 +591,12 @@ function initCheckoutDateField() {
       updateCartPickupTimeField();
       return;
     }
+    if (isBlockedPickupDateIso(this.value)) {
+      this.value = "";
+      showCartFormFeedback(MSG_BLOCKED_DEC_25);
+      updateCartPickupTimeField();
+      return;
+    }
     const day = getWeekdayFromIsoDate(this.value);
     if (day === 0 || day === 1) {
       this.value = "";
@@ -611,6 +639,7 @@ function sendCartOrder(event) {
     let feedback = "Veuillez choisir une date de retrait valide (mardi au samedi, selon les délais de commande).";
     if (isTodayIso(date)) feedback = MSG_NO_SAME_DAY;
     else if (isAfterNextDayOrderCutoff() && isTomorrowIso(date)) feedback = MSG_AFTER_17H;
+    else if (isBlockedPickupDateIso(date)) feedback = MSG_BLOCKED_DEC_25;
     showCartFormFeedback(feedback);
     document.getElementById("cart-date")?.focus();
     refreshCheckoutDateConstraints();
