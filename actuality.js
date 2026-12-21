@@ -6,7 +6,7 @@
   const closeBtn = lightbox.querySelector(".actuality-lightbox__close");
   const links = document.querySelectorAll(".actuality .picturePaques a[href]");
 
-  if (!lightboxImg || links.length === 0) return;
+  if (!lightboxImg || !closeBtn) return;
 
   function openLightbox(src, alt) {
     lightboxImg.src = src;
@@ -42,5 +42,40 @@
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+  });
+})();
+
+(function () {
+  const popup = document.getElementById("popup-actuality-buche-info");
+  if (!popup) return;
+
+  const dismissSelectors = "[data-close-actuality-buche-popup]";
+
+  function closeBucheNoticePopup() {
+    popup.classList.remove("active");
+    document.body.classList.remove("popup-open");
+  }
+
+  function openBucheNoticePopup() {
+    popup.classList.add("active");
+    document.body.classList.add("popup-open");
+  }
+
+  document.querySelectorAll(dismissSelectors).forEach(function (el) {
+    el.addEventListener("click", closeBucheNoticePopup);
+  });
+
+  popup.addEventListener("click", function (event) {
+    if (event.target === popup) closeBucheNoticePopup();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && popup.classList.contains("active")) {
+      closeBucheNoticePopup();
+    }
+  });
+
+  window.addEventListener("load", function () {
+    setTimeout(openBucheNoticePopup, 500);
   });
 })();

@@ -31,7 +31,7 @@
   <meta property="place:location:latitude" content="48.0044956" />
   <meta property="place:location:longitude" content="0.1944354" />
   <link rel="shortcut icon" href="./asset/img/logo/logoJu.jpg">
-  <link rel="stylesheet" href="./asset/index.css?v=6.29">
+  <link rel="stylesheet" href="./asset/index.css?v=6.32">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js">
@@ -223,13 +223,16 @@
 
       <div class="actualityContent actualityContent--product">
         <div class="picturePaques">
-          <a href="./asset/img/noel/2026/buche-exotique-estragon.webp">
-            <img
-              src="./asset/img/noel/2026/buche-exotique-estragon.webp"
-              alt="Bûche de Noël exotique et estragon — Desserts par Julien Herman"
-              loading="lazy"
-            >
-          </a>
+          <div class="actuality-product-visual">
+            <a href="./asset/img/noel/2026/buche-exotique-estragon.webp">
+              <img
+                src="./asset/img/noel/2026/buche-exotique-estragon.webp"
+                alt="Bûche de Noël exotique et estragon — Desserts par Julien Herman"
+                loading="lazy"
+              >
+            </a>
+            <p class="actuality-stock-banner"><span>Rupture de stock</span></p>
+          </div>
         </div>
         <p>
           <strong>Bûche de Noël « exotique et estragon »</strong><br><br>
@@ -906,11 +909,26 @@ tarif de 6€ </h4>
       </div>
     </div>
   </footer>
+  <div id="popup-actuality-buche-info" class="popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-actuality-buche-title">
+    <div class="popup-box popup-box--text">
+      <button class="popup-close1" type="button" aria-label="Fermer" data-close-actuality-buche-popup>×</button>
+      <div class="popup-content1">
+        <p class="popup-badge">Information commandes</p>
+        <h2 id="popup-actuality-buche-title">Bûches de Noël</h2>
+        <p class="popup-note popup-note--alert">
+          La commande de bûches n'est malheureusement plus possible pour le <strong>24</strong> et <strong>31&nbsp;décembre</strong>.
+        </p>
+        <div class="popup-actions">
+          <button type="button" class="popup-btn" data-close-actuality-buche-popup>Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="actuality-lightbox" class="actuality-lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image agrandie">
     <button type="button" class="actuality-lightbox__close" aria-label="Fermer">×</button>
     <img class="actuality-lightbox__img" src="" alt="">
   </div>
-  <script src="./actuality.js?v=1.0"></script>
+  <script src="./actuality.js?v=1.2"></script>
   <script src="./gourmandises.js?v=1.7"></script>
   <script src="https://unpkg.com/scrollreveal"></script>
   <script src="./aPropos.js?v=1.7"></script>

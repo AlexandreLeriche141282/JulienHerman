@@ -84,10 +84,21 @@
     padding: 14px 18px 18px;
     text-align: center;
 
+    .popup-note--alert {
+      margin-bottom: 14px;
+    }
+
     .popup-actions {
       justify-content: center;
     }
   }
+}
+
+.popup-content1 .popup-actions button.popup-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 .popup-box--text {
@@ -131,6 +142,20 @@
   .popup-note {
     font-size: 14px;
     margin-bottom: 18px;
+  }
+
+  .popup-note--alert {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(125, 32, 32, 0.09);
+    border: 1px solid rgba(125, 32, 32, 0.32);
+    color: #4a2222;
+    line-height: 1.55;
+    text-align: left;
+
+    strong {
+      color: #7d2020;
+    }
   }
 
   .popup-actions {
